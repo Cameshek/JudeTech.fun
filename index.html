@@ -1,408 +1,457 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helix Launcher — лаунчер Minecraft от JudeTech</title>
+<meta name="description" content="Helix Launcher — быстрый лаунчер Minecraft без воды и мусора. Автообновление, сборки и паки, чистый запуск.">
 <style>
-:root{
-  --bg:#0d0a14; --bg2:#161022; --panel:#1c1430; --panel2:#241a3d;
-  --line:#3a2a5e; --text:#eae4f5; --muted:#a99cc4;
-  --accent:#8b5cf6; --accent2:#a78bfa; --glow:rgba(139,92,246,.45);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  background:var(--bg); color:var(--text); line-height:1.6;
-  background-image:
-    radial-gradient(ellipse 900px 500px at 75% 5%, rgba(139,92,246,.14), transparent),
-    radial-gradient(ellipse 700px 400px at 10% 60%, rgba(139,92,246,.07), transparent);
-}
-.wrap{max-width:1150px;margin:0 auto;padding:0 24px}
+  :root{
+    --bg:#0b0714; --bg2:#120a22; --panel:#161028; --line:#2b1f4a;
+    --text:#eae6f7; --muted:#a79fc4; --accent:#a855f7; --accent2:#7c3aed;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(900px 500px at 70% -10%, #2a1650 0%, transparent 60%), var(--bg);
+    color:var(--text);
+    font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
 
-/* ---------- Шапка ---------- */
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(13,10,20,.82);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-.brand-logo{width:40px;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.brand-name{font-weight:700;font-size:19px;letter-spacing:.2px}
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a.dl{color:var(--accent2);font-weight:600}
-.badge{
-  display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-}
-.badge img{width:28px;height:28px;border-radius:7px;object-fit:cover;display:block}
-.badge span{font-size:14px;font-weight:600}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer;padding:6px}
+  /* ---------- Шапка ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,7,20,.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; gap:28px; height:64px}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px}
+  .logo canvas{width:32px; height:32px; border-radius:8px; border:1px solid var(--line); image-rendering:pixelated}
+  .nav{display:flex; gap:22px; margin-right:auto}
+  .nav a{color:var(--muted); font-weight:600; font-size:14px}
+  .nav a:hover{color:var(--text)}
+  .badge{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:6px 12px; font-weight:700; font-size:14px;
+  }
+  .badge canvas{width:22px; height:22px; border-radius:6px; image-rendering:pixelated}
+  .badge .dot{width:7px; height:7px; border-radius:50%; background:#22c55e; box-shadow:0 0 8px #22c55e}
+  .burger{display:none; background:none; border:0; color:var(--text); font-size:22px; margin-right:auto; cursor:pointer}
 
-/* ---------- Герой ---------- */
-.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.kicker{color:var(--accent2);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,6vw,62px);line-height:1.05;font-weight:800;letter-spacing:-1px}
-.hero h1 .grad{color:var(--accent)}
-.hero .sub{font-size:clamp(22px,3vw,30px);font-weight:700;margin-top:10px}
-.hero .lead{color:var(--muted);margin-top:18px;max-width:440px;font-size:16px}
-.stats{display:flex;gap:0;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
-.stat{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0;margin-right:0;padding-right:0}
-.stat b{display:block;font-size:20px}
-.stat small{color:var(--muted);font-size:13px}
-.cta-row{display:flex;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
-  background:var(--accent);color:#fff;font-weight:700;font-size:16px;
-  padding:14px 28px;border-radius:12px;border:0;cursor:pointer;
-  box-shadow:0 8px 28px var(--glow);transition:transform .15s, box-shadow .15s;
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px var(--glow)}
-.ver{color:var(--muted);font-size:14px}
-.ver b{color:var(--accent2)}
+  /* ---------- Герой ---------- */
+  .hero{padding:72px 0 64px}
+  .hero-in{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:13px; text-transform:uppercase}
+  h1{font-size:clamp(38px,5vw,58px); line-height:1.08; margin:14px 0 10px}
+  h1 .thin{color:var(--muted); font-weight:700}
+  .sub{color:var(--muted); font-size:18px; max-width:420px}
+  .stats{display:flex; gap:28px; margin:30px 0 34px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .stats b{display:block; font-size:20px}
+  .stats span{color:var(--muted); font-size:13px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    color:#fff; font-weight:700; padding:14px 26px; border-radius:12px; border:0; cursor:pointer;
+    box-shadow:0 8px 30px rgba(168,85,247,.35);
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent; border:1px solid var(--line); box-shadow:none}
+  .ver-note{color:var(--muted); font-size:13px; margin-top:12px}
+  .ver-note b{color:var(--accent)}
 
-/* ---------- Сцена со скином ---------- */
-.scene{
-  position:relative;aspect-ratio:1/1.05;max-width:480px;width:100%;margin-left:auto;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(139,92,246,.22), transparent 62%),
-    linear-gradient(160deg, var(--panel2), var(--panel));
-  border:1px solid var(--line);border-radius:20px;overflow:hidden;
-}
-.scene::before{
-  content:"";position:absolute;inset:0;
-  background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size:36px 36px;opacity:.16;mask-image:radial-gradient(circle at 50% 45%, #000 30%, transparent 75%);
-}
-.corner{position:absolute;width:26px;height:26px;border:2px solid var(--accent);opacity:.7}
-.corner.tl{top:14px;left:14px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
-.corner.tr{top:14px;right:14px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
-.corner.bl{bottom:14px;left:14px;border-right:0;border-top:0;border-radius:0 0 0 6px}
-.corner.br{bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 6px 0}
-.character{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.character > *{width:min(300px,80%);height:auto}
-.skin-tag{
-  position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:9px;
-  background:rgba(13,10,20,.85);border:1px solid var(--line);border-radius:12px;
-  padding:8px 16px 8px 10px;backdrop-filter:blur(6px);font-size:14px;
-}
-.skin-tag .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
-.skin-tag b{margin-left:2px}
+  /* Сцена с персонажем */
+  .scene{
+    position:relative; max-width:460px; margin:0 auto;
+    padding:44px 26px 78px;
+    background:
+      radial-gradient(340px 260px at 50% 42%, #3a2170 0%, transparent 70%),
+      linear-gradient(#17102c, #120a22);
+    border:1px solid var(--line); border-radius:18px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 80px rgba(124,58,237,.12);
+  }
+  .scene .corner{position:absolute; width:26px; height:26px; border:2px solid #4c3b7a}
+  .scene .corner.tl{top:14px; left:14px; border-right:0; border-bottom:0; border-radius:6px 0 0 0}
+  .scene .corner.tr{top:14px; right:14px; border-left:0; border-bottom:0; border-radius:0 6px 0 0}
+  .scene .corner.bl{bottom:14px; left:14px; border-right:0; border-top:0; border-radius:0 0 0 6px}
+  .scene .corner.br{bottom:14px; right:14px; border-left:0; border-top:0; border-radius:0 0 6px 0}
+  .scene canvas{display:block; width:100%; height:auto; image-rendering:pixelated}
+  .skin-tag{
+    position:absolute; left:16px; bottom:16px;
+    display:flex; align-items:center; gap:8px;
+    background:#0d0817; border:1px solid var(--line); border-radius:12px;
+    padding:8px 14px; font-size:13px; color:var(--muted);
+  }
+  .skin-tag .dot{width:7px; height:7px; border-radius:50%; background:#22c55e}
+  .skin-tag b{color:var(--text)}
 
-/* ---------- Секции ---------- */
-section{padding:64px 0}
-.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:36px}
-.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;white-space:nowrap}
-.sec-head .bar{width:4px;align-self:stretch;border-radius:2px;background:var(--accent)}
-.sec-head .rule{flex:1;height:1px;background:var(--line)}
+  /* ---------- Секции ---------- */
+  section{padding:64px 0}
+  .sec-title{display:flex; align-items:center; gap:14px; font-size:clamp(24px,3vw,32px); margin-bottom:34px}
+  .sec-title::before{content:""; width:4px; height:28px; border-radius:2px; background:var(--accent)}
+  .sec-title::after{content:""; flex:1; height:1px; background:var(--line)}
+  .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px;
+    transition:transform .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:#4c3b7a}
+  .card .ico{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:20px;
+    background:linear-gradient(135deg, rgba(168,85,247,.25), rgba(124,58,237,.15)); border:1px solid var(--line); margin-bottom:16px}
+  .card .tag{float:right; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:3px 8px}
+  .card h3{font-size:17px; margin-bottom:8px}
+  .card p{color:var(--muted); font-size:14px}
+  .card .foot{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); color:var(--accent); font-weight:700; font-size:14px}
 
-/* Карточки возможностей */
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{
-  background:linear-gradient(170deg, var(--panel), var(--bg2));
-  border:1px solid var(--line);border-radius:16px;padding:24px;
-  transition:transform .2s, border-color .2s;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
-.card .icon{
-  width:46px;height:46px;border-radius:12px;background:var(--panel2);
-  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;
-}
-.tag{font-size:11px;font-weight:700;color:var(--accent2);background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:8px;white-space:nowrap}
-.card h3{font-size:18px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:14px}
-.card .bottom{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--accent2);font-weight:600;font-size:14px}
+  /* Скриншоты */
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  figure{margin:0}
+  .gallery-art{
+    position:relative; aspect-ratio:16/9; overflow:hidden;
+    background:linear-gradient(#17102c,#120a22);
+    border:1px solid var(--line); border-radius:16px;
+  }
+  .gallery-art img{width:100%; height:100%; object-fit:cover}
+  .gallery-art.noimg::after{
+    content:"Скриншот скоро появится";
+    position:absolute; inset:0; display:grid; place-items:center;
+    color:var(--muted); font-size:14px;
+  }
+  figcaption{display:flex; justify-content:space-between; align-items:baseline; margin-top:12px}
+  figcaption b{font-size:16px}
+  figcaption span{color:var(--muted); font-size:13px}
 
-/* Скриншоты */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.shot{
-  background:linear-gradient(170deg, var(--panel), var(--bg2));
-  border:1px solid var(--line);border-radius:16px;overflow:hidden;
-}
-.gallery-art{position:relative;aspect-ratio:16/9;background:var(--panel2);border-bottom:1px solid var(--line)}
-.gallery-art img{width:100%;height:100%;object-fit:cover;display:block}
-.ph{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:var(--muted);font-size:14px;
-}
-.shot figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px}
-.shot figcaption b{font-size:16px}
-.shot figcaption span{color:var(--muted);font-size:13px}
+  /* FAQ */
+  details{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin-bottom:12px}
+  details summary{cursor:pointer; font-weight:700}
+  details p{color:var(--muted); margin-top:10px}
 
-/* FAQ */
-.faq{max-width:760px}
-.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--panel);overflow:hidden}
-.qa summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";color:var(--accent2);font-size:22px;transition:transform .2s}
-.qa[open] summary::after{transform:rotate(45deg)}
-.qa p{padding:0 22px 18px;color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:14px}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
 
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s}
+  .reveal.on{opacity:1; transform:none}
 
-/* Появление при прокрутке */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
-.reveal.on{opacity:1;transform:none}
-
-@media (max-width:960px){
-  .hero{grid-template-columns:1fr;gap:36px}
-  .scene{margin:0 auto}
-  .features{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  .nav-links{position:fixed;inset:68px 0 auto 0;background:var(--bg2);border-bottom:1px solid var(--line);flex-direction:column;padding:20px;display:none}
-  .nav-links.open{display:flex}
-  .burger{display:block}
-  .features,.gallery{grid-template-columns:1fr}
-  .stats{flex-wrap:wrap;gap:14px}
-  .stat{border:0;margin:0;padding:0}
-}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr}
+    .nav{position:absolute; top:64px; left:0; right:0; display:none; flex-direction:column;
+      background:var(--bg2); border-bottom:1px solid var(--line); padding:16px 20px; gap:14px}
+    .nav.open{display:flex}
+    .burger{display:block}
+  }
+  @media (max-width:560px){ .cards{grid-template-columns:1fr} .stats{gap:18px} }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#">
-      <span class="brand-logo"><img src="skin.png" alt="Логотип JudeTech" onerror="this.style.display='none'"></span>
-      <span class="brand-name">JudeTech</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a class="dl" href="#" id="navDownload">⬇ Скачать</a>
-      <a href="#about">О проекте</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#"><canvas id="logoFace" width="32" height="32"></canvas> JudeTech</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#download">Скачать</a>
+      <a href="#features">О проекте</a>
       <a href="#faq">Ответы на вопросы</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:12px">
-      <div class="badge"><img src="skin.png" alt="JudeLuna" onerror="this.style.display='none'"><span>JudeLuna</span></div>
-      <button class="burger" id="burger" aria-label="Меню">☰</button>
-    </div>
+    <span class="badge"><canvas id="badgeFace" width="22" height="22"></canvas> JudeLuna</span>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
-    <div class="hero">
+  <!-- Герой -->
+  <section class="hero" id="download">
+    <div class="wrap hero-in">
       <div>
-        <div class="kicker">JudeTech представляет</div>
-        <h1><span class="grad">Helix Launcher</span></h1>
-        <div class="sub">Лаунчер Minecraft</div>
-        <div class="sub grad" style="color:var(--accent)">Без воды и мусора.</div>
-        <p class="lead">Скачивайся и не волнуйся — мы обо всём позаботились.</p>
+        <div class="kicker">JudeTech • Minecraft launcher</div>
+        <h1>Helix Launcher<br><span class="thin">Лаунчер Minecraft</span><br>Без воды и мусора.</h1>
+        <p class="sub">Скачивайся и не волнуйся — мы обо всём позаботились.</p>
         <div class="stats">
-          <div class="stat"><b>1–3 сек</b><small>запуск</small></div>
-          <div class="stat"><b id="statVersion">Helixv2</b><small>актуально</small></div>
-          <div class="stat"><b>0 мусора</b><small>без воды</small></div>
+          <div><b>1–3 сек</b><span>запуск</span></div>
+          <div><b>Helixv2</b><span>актуально</span></div>
+          <div><b>0 мусора</b><span>без воды</span></div>
         </div>
-        <div class="cta-row">
-          <a class="btn" id="btnDownload" href="#">⚡ Скачать Helixv2 ↗</a>
-          <span class="ver" id="verLabel"></span>
-        </div>
+        <a class="btn" id="dlMain" href="https://github.com/cameshek/JudeTech.fun/releases" target="_blank" rel="noopener">⚡ Скачать Helixv2 ↗</a>
+        <a class="btn ghost" href="#features">Возможности</a>
+        <p class="ver-note">Версия: <b id="verMain">последняя</b> — ссылка обновляется автоматически</p>
       </div>
-      <div class="scene">
+
+      <div class="scene reveal">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
-        <span class="character"><canvas id="skinCanvas"></canvas></span>
-        <div class="skin-tag"><span class="dot"></span>Скин <b>JudeLuna</b></div>
+        <canvas id="skinCanvas" width="300" height="340"></canvas>
+        <div class="skin-tag"><span class="dot"></span> Скин&nbsp;<b>JudeLuna</b></div>
       </div>
     </div>
+  </section>
 
-    <section id="about">
-      <div class="sec-head reveal">
-        <span class="bar"></span><h2>Что умеет Helix</h2><span class="rule"></span>
-      </div>
-      <div class="features">
+  <!-- Возможности -->
+  <section id="features">
+    <div class="wrap">
+      <h2 class="sec-title">Что умеет Helix</h2>
+      <div class="cards">
         <div class="card reveal">
-          <div class="top"><span class="icon">🖥️</span><span class="tag">Windows / Python</span></div>
-          <h3>Helix Launcher v2</h3>
+          <span class="tag">Windows / Python</span>
+          <div class="ico">🖥</div>
+          <h3>Helix Launcherv2</h3>
           <p>Главная сборка лаунчера. Быстрый запуск и стабильная работа.</p>
-          <div class="bottom">Бесплатно ✓</div>
+          <div class="foot">Бесплатно ➜</div>
         </div>
         <div class="card reveal">
-          <div class="top"><span class="icon">🔄</span><span class="tag">Always Latest</span></div>
+          <span class="tag">Always Latest</span>
+          <div class="ico">🔄</div>
           <h3>Автообновление</h3>
           <p>Лаунчер сам проверяет и скачивает нужные файлы.</p>
-          <div class="bottom">Автоматически ✓</div>
+          <div class="foot">Автоматически ➜</div>
         </div>
         <div class="card reveal">
-          <div class="top"><span class="icon">✨</span><span class="tag">Без воды</span></div>
+          <span class="tag">Без воды</span>
+          <div class="ico">✨</div>
           <h3>Чистый запуск</h3>
           <p>Никакой рекламы и мусора. Нажал — и играешь.</p>
-          <div class="bottom">0 мусора ✓</div>
+          <div class="foot">0 мусора ➜</div>
         </div>
         <div class="card reveal">
-          <div class="top"><span class="icon">📦</span><span class="tag">Поддержка</span></div>
+          <span class="tag">Поддержка</span>
+          <div class="ico">📦</div>
           <h3>Сборки и паки</h3>
           <p>Удобная работа с ресурс-паками и сборками.</p>
-          <div class="bottom">В комплекте ✓</div>
+          <div class="foot">В комплекте ➜</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="sec-head reveal">
-        <span class="bar"></span><h2>Скриншоты лаунчера</h2><span class="rule"></span>
-      </div>
+  <!-- Скриншоты -->
+  <section id="screens">
+    <div class="wrap">
+      <h2 class="sec-title">Скриншоты лаунчера</h2>
       <div class="gallery">
-        <figure class="shot reveal">
-          <div class="gallery-art">
-            <img src="screenshot-main.png" alt="Главное окно Helix Launcher" onerror="this.remove()">
-            <div class="ph">Скриншот скоро появится</div>
-          </div>
+        <figure class="reveal">
+          <div class="gallery-art"><img src="screenshot-main.png" alt="Главное окно Helix Launcher"></div>
           <figcaption><b>Главное окно</b><span>Скриншот главного окна</span></figcaption>
         </figure>
-        <figure class="shot reveal">
-          <div class="gallery-art">
-            <img src="screenshot-packs.png" alt="Сборки и паки Helix Launcher" onerror="this.remove()">
-            <div class="ph">Скриншот скоро появится</div>
-          </div>
+        <figure class="reveal">
+          <div class="gallery-art"><img src="screenshot-packs.png" alt="Сборки и паки Helix Launcher"></div>
           <figcaption><b>Сборки и паки</b><span>Скриншот раздела паков</span></figcaption>
         </figure>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq">
-      <div class="sec-head reveal">
-        <span class="bar"></span><h2>Ответы на вопросы</h2><span class="rule"></span>
-      </div>
-      <div class="faq">
-        <details class="qa reveal">
-          <summary>Как скачать и запустить Helix?</summary>
-          <p>Нажми кнопку «Скачать» — сайт сам подставит актуальную версию. Запусти установщик или архив и следуй инструкциям лаунчера.</p>
-        </details>
-        <details class="qa reveal">
-          <summary>Нужен ли Helix платно?</summary>
-          <p>Нет, лаунчер полностью бесплатный — без воды и мусора.</p>
-        </details>
-        <details class="qa reveal">
-          <summary>Как работают сборки и паки?</summary>
-          <p>В разделе «Сборки и паки» ты выбираешь готовую сборку или ресурс-пак — лаунчер сам скачает и подключит нужные файлы.</p>
-        </details>
-      </div>
-    </section>
-  </div>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec-title">Ответы на вопросы</h2>
+      <details class="reveal">
+        <summary>Helix бесплатный?</summary>
+        <p>Да. Никаких подписок и платных функций — скачивай и пользуйся.</p>
+      </details>
+      <details class="reveal">
+        <summary>Какие системы поддерживаются?</summary>
+        <p>Сейчас — Windows. Лаунчеру нужен установленный Python для запуска.</p>
+      </details>
+      <details class="reveal">
+        <summary>Как установить сборку или пак?</summary>
+        <p>Открой раздел «Сборки и паки» в лаунчере, выбери нужное и нажми «Установить» — остальное Helix сделает сам.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 JudeTech · Helix Launcher</span>
-    <span>Без воды и мусора.</span>
+    <span>Сделано без воды и мусора 💜</span>
   </div>
 </footer>
 
 <script>
-/* ---------- Меню на телефоне ---------- */
-var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
-burger.addEventListener('click',function(){links.classList.toggle('open')});
-links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open')})});
+/* ==========================================================
+   1. РЕНДЕР СКИНА: стои в полный рост, машет правой рукой.
+   Полностью автономный canvas-рендер — никаких внешних
+   библиотек, работает всегда и везде.
+   ========================================================== */
+(function () {
+  var canvas = document.getElementById("skinCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
 
-/* ---------- Появление секций ---------- */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  var W = canvas.width, H = canvas.height;
+  var S = 9;                       /* размер одного «пикселя» скина */
+  var BX = (W - 16 * S) / 2;       /* левый край модели             */
+  var TOP = 20;                    /* верх головы                   */
+  var HEAD_H = 8 * S, BODY_H = 12 * S, LIMB_H = 12 * S;
+  var BODY_TOP = TOP + HEAD_H;
+  var LEG_TOP = BODY_TOP + BODY_H;
 
-/* ---------- Автопоиск последней версии Helix ---------- */
-var GITHUB_REPO="cameshek/JudeTech.fun"; /* при необходимости поменяй на "логин/репозиторий" */
-(function(){
-  function apply(v,url){
-    document.getElementById('btnDownload').href=url;
-    document.getElementById('navDownload').href=url;
-    document.getElementById('statVersion').textContent=v;
-    document.getElementById('verLabel').innerHTML='Версия: <b>'+v+'</b>';
+  var skin = null, skinReady = false;
+
+  function loadSkin() {
+    var img = new Image();
+    img.onload = function () { skin = img; skinReady = true; };
+    img.onerror = function () { skinReady = false; };
+    img.src = "skin.png";
   }
-  fetch('https://api.github.com/repos/'+GITHUB_REPO+'/releases/latest')
-    .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(rel){
-      var assets=(rel.assets||[]).map(function(a){return{name:a.name,url:a.browser_download_url}});
-      var pick=assets.find(function(a){return /\.exe$/i.test(a.name)})
-            ||assets.find(function(a){return /\.zip$/i.test(a.name)});
-      apply(rel.tag_name||'Helixv2',pick?pick.url:(rel.html_url||'https://github.com/'+GITHUB_REPO+'/releases'));
+
+  /* Вырезаем кусок текстуры. Если скин не загрузился —
+     рисуем ровным фиолетовым цветом, персонаж всё равно стоит. */
+  function part(c, sx, sy, w, h, x, y, dw, dh) {
+    if (skinReady && skin) {
+      var k = skin.width / 64;
+      c.drawImage(skin, sx * k, sy * k, w * k, h * k, x, y, dw, dh);
+    } else {
+      c.fillStyle = "#6d4fd6";
+      c.fillRect(x, y, dw, dh);
+    }
+  }
+  function flat(c, color, x, y, w, h) {
+    c.fillStyle = color; c.fillRect(x, y, w, h);
+  }
+
+  /* Современный скин 64x64: у левых руки/ноги свои зоны.
+     Старый 64x32: левая рука и нога зеркалят правые. */
+  function isModern() { return skin && skin.height >= skin.width; }
+
+  function drawLimb(c, sx, sy, x, y) {
+    if (skinReady && skin && !isModern()) { sx = 44; sy = 20; }
+    part(c, sx, sy, 4, 12, x, y, 4 * S, LIMB_H);
+  }
+
+  function drawCharacter(t) {
+    ctx.clearRect(0, 0, W, H);
+    var bob = Math.sin(t * 1.6) * 2;            /* лёгкое «дыхание» */
+    ctx.save();
+    ctx.translate(0, bob);
+
+    /* ноги */
+    drawLimb(ctx, 4, 20,  BX + 4 * S, LEG_TOP);
+    drawLimb(ctx, 20, 52, BX + 8 * S, LEG_TOP);
+
+    /* туловище + его верхний слой */
+    part(ctx, 20, 20, 8, 12, BX + 4 * S, BODY_TOP, 8 * S, BODY_H);
+    part(ctx, 20, 36, 8, 12, BX + 4 * S, BODY_TOP, 8 * S, BODY_H);
+
+    /* левая рука (спокойная, чуть покачивается) */
+    ctx.save();
+    ctx.translate(BX + 14 * S, BODY_TOP + 2);
+    ctx.rotate(Math.sin(t * 2) * 0.06);
+    drawLimb(ctx, 36, 52, -2 * S, -2);
+    ctx.restore();
+
+    /* голова + верхний слой */
+    part(ctx, 8, 8, 8, 8, BX + 4 * S, TOP, HEAD_H, HEAD_H);
+    part(ctx, 40, 8, 8, 8, BX + 4 * S, TOP, HEAD_H, HEAD_H);
+
+    /* правая рука — ПОДНЯТА и МАШЕТ */
+    ctx.save();
+    ctx.translate(BX + 2 * S, BODY_TOP + 2);
+    var theta = Math.PI + Math.sin(t * 4.2) * 0.35;   /* вверх и машет */
+    ctx.rotate(theta);
+    drawLimb(ctx, 44, 20, -2 * S, -2);
+    ctx.restore();
+
+    ctx.restore();
+
+    /* тень под ногами */
+    ctx.save();
+    ctx.fillStyle = "rgba(124,58,237,.25)";
+    ctx.beginPath();
+    ctx.ellipse(W / 2, LEG_TOP + LIMB_H + 10 + bob * .3, 60, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  var start = Date.now();
+  drawCharacter(0);                       /* первый кадр — сразу, без ожидания */
+  (function loop() {
+    drawCharacter((Date.now() - start) / 1000);
+    requestAnimationFrame(loop);
+  })();
+
+  loadSkin();
+})();
+
+/* ==========================================================
+   2. Лица скина в шапке и бейдже (мини-аватарки)
+   ========================================================== */
+(function () {
+  function drawFaces(source) {
+    ["logoFace", "badgeFace"].forEach(function (id) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      var g = c.getContext("2d");
+      g.imageSmoothingEnabled = false;
+      if (source) {
+        var k = source.width / 64;
+        g.drawImage(source, 8 * k, 8 * k, 8 * k, 8 * k, 0, 0, c.width, c.height);
+      } else {
+        g.fillStyle = "#3a2170";
+        g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = "#a855f7";
+        g.font = "bold " + Math.round(c.height * .6) + "px sans-serif";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText("J", c.width / 2, c.height / 2 + 1);
+      }
+    });
+  }
+  var img = new Image();
+  img.onload = function () { drawFaces(img); };
+  img.onerror = function () { drawFaces(null); };
+  img.src = "skin.png";
+})();
+
+/* ==========================================================
+   3. Скриншоты: если файла нет — аккуратная заглушка
+   ========================================================== */
+document.querySelectorAll(".gallery-art img").forEach(function (img) {
+  img.addEventListener("error", function () {
+    img.style.display = "none";
+    img.closest(".gallery-art").classList.add("noimg");
+  });
+});
+
+/* ==========================================================
+   4. Автопоиск новой версии Helix через GitHub Releases.
+   Меняешь только имя репозитория, если оно другое:
+   ========================================================== */
+var GITHUB_REPO = "cameshek/JudeTech.fun";
+
+(function () {
+  var FALLBACK = "https://github.com/" + GITHUB_REPO + "/releases";
+  fetch("https://api.github.com/repos/" + GITHUB_REPO + "/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel) return;
+      var assets = rel.assets || [];
+      var exe = assets.find(function (a) { return /\.exe$/i.test(a.name); });
+      var zip = assets.find(function (a) { return /\.zip$/i.test(a.name); });
+      var url = (exe || zip || {}).browser_download_url || rel.html_url || FALLBACK;
+      document.querySelectorAll("#dlMain, #dlSecond").forEach(function (a) { a.href = url; });
+      var ver = document.getElementById("verMain");
+      if (ver) ver.textContent = rel.tag_name || "последняя";
     })
-    .catch(function(){
-      apply('Helixv2','https://github.com/'+GITHUB_REPO+'/releases');
-    });
+    .catch(function () { /* тихо: остаётся ссылка на страницу релизов */ });
 })();
 
-/* ---------- Рендер скина JudeLuna: стойка + махание рукой ---------- */
-(function(){
-  var canvas=document.getElementById('skinCanvas');
-  if(!canvas)return;
-
-  var CDNS=[
-    'https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js',
-    'https://unpkg.com/skinview3d@3.4.2/bundles/skinview3d.bundle.js'
-  ];
-
-  function loadScript(src){
-    return new Promise(function(res,rej){
-      var s=document.createElement('script');
-      s.src=src;s.onload=res;s.onerror=rej;
-      document.head.appendChild(s);
-    });
-  }
-
-  /* Запасной вариант: аккуратный 2D-рендер спереди из skin.png */
-  function fallback2D(){
-    var img=new Image();
-    img.onload=function(){
-      var S=10;
-      canvas.width=300;canvas.height=340;
-      var ctx=canvas.getContext('2d');
-      ctx.imageSmoothingEnabled=false;
-      var k=img.width/64;
-      var hd=img.height>=64; /* современный формат 64x64 */
-      function part(sx,sy,w,h,x,y){
-        ctx.drawImage(img,sx*k,sy*k,w*k,h*k,x,y,w*S,h*S);
-      }
-      var bx=(canvas.width-16*S)/2, by=canvas.height-32*S-4;
-      part(44,20,4,12,bx,by+8*S);                       /* правая рука */
-      if(hd)part(36,52,4,12,bx+12*S,by+8*S);            /* левая рука */
-      else  part(44,20,4,12,bx+12*S,by+8*S);
-      part(4,20,4,12,bx+4*S,by+20*S);                   /* правая нога */
-      if(hd)part(20,52,4,12,bx+8*S,by+20*S);            /* левая нога */
-      else  part(4,20,4,12,bx+8*S,by+20*S);
-      part(20,20,8,12,bx+4*S,by+8*S);                   /* туловище */
-      part(8,8,8,8,bx+4*S,by);                          /* голова */
-      if(hd)part(40,8,8,8,bx+4*S,by);                   /* голова, верхний слой */
-    };
-    img.onerror=function(){canvas.style.display='none'};
-    img.src='skin.png';
-  }
-
-  /* Основной вариант: 3D-рендер в стойке с маханием руки */
-  function init3D(){
-    if(typeof skinview3d==='undefined')return fallback2D();
-    try{
-      var viewer=new skinview3d.SkinViewer({
-        canvas:canvas,width:300,height:340,
-        skin:'skin.png',fov:60,zoom:0.85
-      });
-      viewer.controls.enableRotate=false;
-      viewer.controls.enableZoom=false;
-      viewer.controls.enablePan=false;
-      viewer.animation=new skinview3d.IdleAnimation();
-
-      class Wave extends skinview3d.PlayerAnimation{
-        animate(t){
-          this.playerObject.rightArm.rotation.set(-0.15,-0.2,-2.2+Math.sin(t*5)*0.5);
-          this.playerObject.leftArm.rotation.set(0,0,-0.05);
-        }
-      }
-      viewer.animation=new Wave();
-    }catch(e){fallback2D()}
-  }
-
-  (function tryLoad(i){
-    if(i>=CDNS.length)return fallback2D();
-    loadScript(CDNS[i]).then(init3D).catch(function(){tryLoad(i+1)});
-  })(0);
-})();
+/* ==========================================================
+   5. Меню и плавное появление секций
+   ========================================================== */
+document.getElementById("burger").addEventListener("click", function () {
+  document.getElementById("nav").classList.toggle("open");
+});
+document.querySelectorAll("#nav a").forEach(function (a) {
+  a.addEventListener("click", function () { document.getElementById("nav").classList.remove("open"); });
+});
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("on"); });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 </script>
 </body>
 </html>
