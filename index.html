@@ -140,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <a href="#faq">Ответы на вопросы</a>
     </nav>
     <div class="header-right">
-      <span class="badge"><img id="avatarImg" class="badge-avatar" src="skin.png" alt="Скин JudeLuna">JudeLuna</span>
+      <span class="badge"><img id="avatarImg" class="badge-avatar" alt="Скин JudeLuna">JudeLuna</span>
       <button class="burger" id="burger" aria-label="Меню">☰</button>
     </div>
   </div>
@@ -151,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="hero-text">
       <span class="chip">Лаунчер Minecraft</span>
       <h1>Helix — твой <span class="grad">быстрый запуск</span> Minecraft</h1>
-      <p class="lead">Лаунчер от JudeTech: мгновенный старт, автообновление и ноль лишнего мусора на диске. Скачал — и играешь.</p>
+      <p class="lead">Лаунчер от JudeTech: мгновенный старт, сборки и модпаки в пару кликов и ноль лишнего мусора на диске. Скачал — и играешь.</p>
       <div class="cta">
         <a class="btn primary" data-dl href="https://github.com/Cameshek/Helis-Launcher-/releases">⚡ <span class="btn-label">Скачать Helix</span> ↗</a>
         <a class="btn ghost" href="https://github.com/Cameshek/Helis-Launcher-/releases">Все релизы</a>
@@ -175,11 +175,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <p class="sub">Всё нужное — ничего лишнего.</p>
     <div class="cards">
       <div class="card"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><h3>Быстрый запуск</h3><p>Игра стартует за 1–3 секунды — без долгих загрузок и ожидания.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></svg><h3>Автообновление</h3><p>Лаунчер сам подтягивает свежую версию — вручную качать не нужно.</p></div>
       <div class="card"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>Сборки и паки</h3><p>Модпаки и наборы модов ставятся в пару кликов прямо из лаунчера.</p></div>
       <div class="card"><svg viewBox="0 0 24 24"><path d="M3 7l2 13h14l2-13M3 7h18M8 7V4h8v3"/></svg><h3>Ноль мусора</h3><p>Ничего лишнего на диске: только то, что нужно для игры.</p></div>
       <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><h3>Скины</h3><p>Управление скинами прямо в лаунчере — ставь свой образ в один клик.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><h3>Открытый код</h3><p>Исходники на GitHub — проект развивается открыто.</p></div>
     </div>
   </section>
 
@@ -210,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <details open><summary>Как скачать Helix?</summary><p>Нажми «Скачать» — откроется страница релизов на GitHub. Возьми самый свежий файл сверху списка и запусти его.</p></details>
       <details><summary>На каких системах работает?</summary><p>Helix сделан для Windows 10 и 11 (64-бит).</p></details>
       <details><summary>Это бесплатно?</summary><p>Да, полностью. Без рекламы и регистрации.</p></details>
-      <details><summary>Как обновлять лаунчер?</summary><p>Helix обновляется сам при запуске. Если нужно вручную — на странице релизов всегда лежит последняя версия.</p></details>
+      <details><summary>Как обновить лаунчер?</summary><p>Скачай свежий файл со страницы релизов и запусти — старая версия заменится.</p></details>
       <details><summary>Кто делает Helix?</summary><p>Helix — проект JudeLuna, разработанный и поддерживаемый одним человеком.</p></details>
     </div>
   </section>
@@ -263,10 +261,6 @@ document.querySelectorAll("img.shot").forEach(function(im){
   });
 });
 
-/* Аватарка JudeLuna: без skin.png просто скрывается */
-var av=document.getElementById("avatarImg");
-if(av)av.addEventListener("error",function(){av.style.display="none";});
-
 /* Версия и ссылки из GitHub Releases */
 var RELEASES_URL="https://github.com/Cameshek/Helis-Launcher-/releases";
 var API_URL="https://api.github.com/repos/Cameshek/Helis-Launcher-/releases/latest";
@@ -311,7 +305,7 @@ if(!useCache()){
 var canvas=document.getElementById("skinCanvas");
 if(canvas){
   var ctx=canvas.getContext("2d");
-  var W=300,H=360,S=8,dpr=1,src=null,t=0,topY=0,baseX=0,modern=true;
+  var W=300,H=360,S=8,dpr=1,src=null,topY=0,baseX=0,modern=true,t=0;
 
   function resize(){
     dpr=Math.max(1,window.devicePixelRatio||1);
@@ -321,7 +315,7 @@ if(canvas){
   resize();
   window.addEventListener("resize",resize);
 
-  /* Запасной скин: светлый силуэт, если skin.png не найден */
+  /* Запасной скин: сразу виден, пока skin.png не загрузился */
   function makeFallbackSkin(){
     var c=document.createElement("canvas");c.width=64;c.height=64;
     var g=c.getContext("2d");
@@ -333,88 +327,107 @@ if(canvas){
     px(21,23,1,7,"#8b5cf6");px(26,23,1,7,"#8b5cf6");
     px(44,20,4,12,"#3a2b52");px(36,52,4,12,"#3a2b52");
     px(4,20,4,12,"#2c2140");px(20,52,4,12,"#2c2140");
-    px(4,31,4,1,"#efe4d0");px(20,63,4,1,"#efe4d0");
     return c;
+  }
+  src=makeFallbackSkin();
+
+  function useSkin(img){
+    src=img;
+    /* старые скины 64x32 зеркалим, современные 64x64+ рисуем прямо */
+    modern=img.height>=64;
+    updateAvatar();
+  }
+
+  /* Аватарка в бейдже: лицо скина, а не вся текстура */
+  function updateAvatar(){
+    var av=document.getElementById("avatarImg");
+    if(!av||!src)return;
+    var k=src.width/64;
+    var c=document.createElement("canvas");c.width=32;c.height=32;
+    var g=c.getContext("2d");
+    g.imageSmoothingEnabled=false;
+    g.drawImage(src,8*k,8*k,8*k,8*k,0,0,32,32);
+    g.drawImage(src,40*k,8*k,8*k,8*k,0,0,32,32);
+    av.src=c.toDataURL();
   }
 
   var img=new Image();
-  img.onload=function(){src=img;modern=img.height>=64;};
-  img.onerror=function(){src=makeFallbackSkin();modern=true;};
+  img.onload=function(){useSkin(img);};
+  img.onerror=function(){/* остаётся запасной скин */};
   img.src="skin.png";
 
-  function drawTex(sx,sy,w,h,dx,dy,flip){
-    if(!src)return;
+  /* Прямая деталь без поворота */
+  function drawPart(sx,sy,w,h,dx,dy,flip){
     var k=src.width/64;
-    var x0=baseX+dx*S,y0=topY+dy*S;
+    var x=Math.round(baseX+dx*S),y=Math.round(topY+dy*S);
     ctx.save();
     if(flip){
-      ctx.translate(x0+w*S,y0);
+      ctx.translate(x+w*S,y);
       ctx.scale(-1,1);
       ctx.drawImage(src,sx*k,sy*k,w*k,h*k,0,0,w*S,h*S);
     }else{
-      ctx.drawImage(src,sx*k,sy*k,w*k,h*k,x0,y0,w*S,h*S);
+      ctx.drawImage(src,sx*k,sy*k,w*k,h*k,x,y,w*S,h*S);
     }
     ctx.restore();
   }
 
-  function rotatedTex(sx,sy,w,h,px,py,ang,ox,oy,flip){
-    if(!src)return;
+  /* Деталь с поворотом вокруг плеча (руки) */
+  function drawLimb(sx,sy,w,h,px,py,ang,flip){
     var k=src.width/64;
     ctx.save();
-    ctx.translate(px,py);
+    ctx.translate(Math.round(baseX+px*S),Math.round(topY+py*S));
     ctx.rotate(ang);
     if(flip)ctx.scale(-1,1);
-    ctx.drawImage(src,sx*k,sy*k,w*k,h*k,ox,oy,w*S,h*S);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(src,sx*k,sy*k,w*k,h*k,-(w/2)*S,0,w*S,h*S);
     ctx.restore();
   }
 
   function drawChar(animate){
-    var bob=animate?Math.sin(t*2)*1.4:0;
-    var footY=H-16;
-    topY=footY-32*S+bob;
-    baseX=(W-16*S)/2;
-
-    ctx.fillStyle="rgba(0,0,0,.35)";
-    ctx.beginPath();
-    ctx.ellipse(W/2,footY+7,9*S,2.6*S,0,0,Math.PI*2);
-    ctx.fill();
+    var bob=animate?Math.sin(t*2)*1.5:0;
+    var footY=H-24;
+    topY=Math.round(footY-32*S+bob);
+    baseX=Math.round((W-16*S)/2);
 
     ctx.imageSmoothingEnabled=false;
 
-    var swayL=animate?.06+.02*Math.sin(t*2):.06;
-    var wave=animate?-2.05-.35*Math.sin(t*4):-2.2;
-    var flipLA=!modern;
+    /* тень */
+    ctx.fillStyle="rgba(0,0,0,.35)";
+    ctx.beginPath();
+    ctx.ellipse(W/2,footY+6,10*S,2.4*S,0,0,Math.PI*2);
+    ctx.fill();
 
-    /* левая по виду рука — стоит, чуть отведена */
-    rotatedTex(44,20,4,12,baseX+2*S,topY+8.5*S,swayL,-2*S,0,false);
-    if(modern)rotatedTex(44,36,4,12,baseX+2*S,topY+8.5*S,swayL,-2*S,0,false);
+    var wave=animate?(-1.95-.4*Math.sin(t*4)):-1.95;
+    var idleL=.07;
 
     /* ноги */
-    drawTex(4,20,4,12,4,20,false);
+    drawPart(4,20,4,12,4,20,false);
     if(modern){
-      drawTex(4,36,4,12,4,20,false);
-      drawTex(20,52,4,12,8,20,false);
-      drawTex(4,52,4,12,8,20,false);
+      drawPart(4,36,4,12,4,20,false);
+      drawPart(20,52,4,12,8,20,false);
+      drawPart(4,52,4,12,8,20,false);
     }else{
-      drawTex(4,20,4,12,8,20,true);
+      drawPart(4,20,4,12,8,20,true);
     }
 
+    /* левая по виду рука — стоит с лёгким наклоном */
+    drawLimb(44,20,4,12,2,8,idleL,false);
+    if(modern)drawLimb(44,36,4,12,2,8,idleL,false);
+
     /* тело */
-    drawTex(20,20,8,12,4,8,false);
-    if(modern)drawTex(20,36,8,12,4,8,false);
+    drawPart(20,20,8,12,4,8,false);
+    if(modern)drawPart(20,36,8,12,4,8,false);
 
-    /* голова с лёгким покачиванием */
-    var hb=animate?.04*Math.sin(t*1.7):0;
-    rotatedTex(8,8,8,8,baseX+8*S,topY+8*S,hb,-4*S,-8*S,false);
-    if(modern)rotatedTex(40,8,8,8,baseX+8*S,topY+8*S,hb,-4*S,-8*S,false);
+    /* голова */
+    drawPart(8,8,8,8,4,0,false);
+    if(modern)drawPart(40,8,8,8,4,0,false);
 
-    /* правая по виду рука — машет */
-    rotatedTex(36,52,4,12,baseX+14*S,topY+8.5*S,wave,-2*S,0,flipLA);
-    if(modern)rotatedTex(52,52,4,12,baseX+14*S,topY+8.5*S,wave,-2*S,0,false);
+    /* правая по виду рука — машет вверх */
+    drawLimb(36,52,4,12,14,8,wave,!modern);
+    if(modern)drawLimb(52,52,4,12,14,8,wave,false);
   }
 
-  function frame(ms){
-    t=ms/1000;
+  function paint(){
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,H);
     var glow=ctx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,W*.8);
@@ -422,26 +435,19 @@ if(canvas){
     glow.addColorStop(1,"rgba(139,92,246,0)");
     ctx.fillStyle=glow;
     ctx.fillRect(0,0,W,H);
-    drawChar(true);
+    drawChar(!reduce);
+  }
+
+  function frame(ms){
+    t=ms/1000;
+    paint();
     requestAnimationFrame(frame);
   }
 
   if(reduce){
-    /* без анимации: один статичный кадр */
-    var still=function(){
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.clearRect(0,0,W,H);
-      var glow=ctx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,W*.8);
-      glow.addColorStop(0,"rgba(139,92,246,.18)");
-      glow.addColorStop(1,"rgba(139,92,246,0)");
-      ctx.fillStyle=glow;
-      ctx.fillRect(0,0,W,H);
-      ctx.imageSmoothingEnabled=false;
-      drawChar(false);
-    };
-    still();
-    img.addEventListener("load",still);
-    window.addEventListener("resize",still);
+    paint();
+    img.addEventListener("load",paint);
+    window.addEventListener("resize",paint);
   }else{
     requestAnimationFrame(frame);
   }
